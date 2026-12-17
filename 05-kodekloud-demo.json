@@ -8,7 +8,7 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.5,
       "position": [
-        -288,
+        -416,
         -192
       ],
       "id": "9ed5208b-3d43-4769-a074-93b22bd83898",
@@ -25,7 +25,7 @@
         "responses": {
           "values": [
             {
-              "content": "={{ $json.chatInput }}"
+              "content": "=The user said: {{ $('When chat message received').item.json.chatInput }}\n\nHere is the KodeKloud API response: {{ $json.choices[0].message.content }}\n\nPlease summarise the API response in a friendly way."
             }
           ]
         },
@@ -35,7 +35,7 @@
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 2.3,
       "position": [
-        -48,
+        112,
         -192
       ],
       "id": "399560fd-ac17-4da8-9553-a0f3d3a07a73",
@@ -46,17 +46,6 @@
           "name": "KodeKey Demo"
         }
       }
-    },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -288,
-        16
-      ],
-      "id": "14c1dd1b-3395-4eca-8e28-2d5c7f1214b4",
-      "name": "When clicking ‘Execute workflow’"
     },
     {
       "parameters": {
@@ -79,8 +68,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -64,
-        16
+        -144,
+        -192
       ],
       "id": "6175e6ae-3467-4e76-bf67-c6ad37d36af5",
       "name": "HTTP Request"
@@ -96,8 +85,8 @@
       "type": "n8n-nodes-base.gmailTool",
       "typeVersion": 2.2,
       "position": [
-        224,
-        -48
+        256,
+        -16
       ],
       "id": "2dd89ce9-ec17-410a-88aa-d8d0a885deae",
       "name": "Send a message in Gmail",
@@ -113,17 +102,6 @@
   "pinData": {},
   "connections": {
     "When chat message received": {
-      "main": [
-        [
-          {
-            "node": "Message a model",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "When clicking ‘Execute workflow’": {
       "main": [
         [
           {
@@ -144,6 +122,17 @@
           }
         ]
       ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -152,7 +141,7 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "ebbcbedc-7932-4566-ba14-84c0d0e0b4d8",
+  "versionId": "c994ae76-ba2d-48f7-b949-af8942c01b70",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
