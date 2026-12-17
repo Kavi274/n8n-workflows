@@ -1,0 +1,77 @@
+{
+  "name": "IF Node Test",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ec6f737a-32ce-499e-bafc-3bcfe41604f3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "90179518-ccf6-46e1-a89c-61fdf8339343",
+              "leftValue": "hello",
+              "rightValue": "hello",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5f081052-1bbe-4eda-9016-9b8fc1b6424f",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "98963b71-074a-4a69-a137-461e2fc2c862",
+  "meta": {
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "1Y7IVkA72DEgbnsS",
+  "tags": []
+}

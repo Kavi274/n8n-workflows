@@ -1,0 +1,90 @@
+{
+  "name": "Google Drive",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "https://drive.google.com/drive/folders/1iOvzYtcJUJLtn-uoWFj6qWHQF8Tu1P9T",
+          "mode": "url"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0226b3d4-8c8e-40b5-b6ed-41ad5b45a9ad",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GpQ8y0scSiYzu1sy",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "satheeshkumarkaviya@gmail.com",
+        "subject": "=New file added to Google Drive: {{ $json.name }}",
+        "emailType": "text",
+        "message": "=A new file was added to your Google Drive folder.\nFile name: {{ $json.name }}\nFile link: {{ $json.webViewLink }}\nAdded at: {{ $json.createdTime }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bc6b5d57-599b-4505-bddb-1153aaf6035d",
+      "name": "Send a message",
+      "webhookId": "f5a0e0c0-659f-4b86-9d87-068b10ef2817",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zWxAnQbdQgbG3rCr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "3427bdb6-3ddd-4314-9249-11d29de78321",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "pew2YMt91bct4Lnm",
+  "tags": []
+}

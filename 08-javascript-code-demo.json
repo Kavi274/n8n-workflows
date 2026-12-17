@@ -1,0 +1,56 @@
+{
+  "name": "Code Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "83c1c7e6-9e12-4861-9782-b6b1dce69f5d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Simulate an email coming in\nconst emailSubject = \"Project Update - Please Review\";\nconst emailBody = \"Hi team, please review the attached report and send your feedback by Friday. Also update the project tracker.\";\n\n// Count words\nconst wordCount = emailBody.split(\" \").length;\n\n// Extract sentences as simple tasks\nconst tasks = emailBody.split(\".\").filter(s => s.trim().length > 10);\n\nreturn [{\n  subject: emailSubject,\n  word_count: wordCount,\n  task_count: tasks.length,\n  tasks: tasks\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "64a020f4-0f3c-45fc-b4b1-0976c5178c33",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "25a0d62b-bfbb-4f50-8c78-97216dbcf65c",
+  "meta": {
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "dma6Hm6bzPG3t9qy",
+  "tags": []
+}

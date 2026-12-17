@@ -1,0 +1,100 @@
+{
+  "name": "Daily Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "0b8c7ec0-9a7e-4f85-b9e7-dc64e56a1152",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toDateString();\n\nreturn [{\n  report_date: today,\n  title: \"Daily Work Report\",\n  tasks_completed: [\n    \"Checked incoming client emails\",\n    \"Reviewed n8n workflows\",\n    \"Updated task tracker\"\n  ],\n  summary: \"All automated workflows are running correctly. Email agent is active and monitoring incoming emails from scienter.lk domain.\"\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        96,
+        0
+      ],
+      "id": "fb22165c-b81e-4473-b002-1643b7cf0e19",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "satheeshkumarkaviya@gmail.com",
+        "subject": "=Daily Report - {{ $json.report_date }}",
+        "emailType": "text",
+        "message": "={{ $json.title }}\nDate: {{ $json.report_date }}\n\nTASKS COMPLETED:\n- {{ $json.tasks_completed[0] }}\n- {{ $json.tasks_completed[1] }}\n- {{ $json.tasks_completed[2] }}\n\nSUMMARY:\n{{ $json.summary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "66001d84-f5ca-4301-a80d-dad475e97649",
+      "name": "Send a message",
+      "webhookId": "942a9d5d-2446-4b43-a9c8-a5a75a3c54d7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zWxAnQbdQgbG3rCr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "37f917fc-bfc6-4f71-b8de-3ac75d4432d0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "qgangGhxXKBT3cEh",
+  "tags": []
+}

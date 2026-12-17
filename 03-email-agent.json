@@ -1,0 +1,184 @@
+{
+  "name": "Email Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        192,
+        672
+      ],
+      "id": "6dd6494a-3d1a-40b9-87b6-37d8795ff575",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zWxAnQbdQgbG3rCr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6b0e2a0e-44e8-452e-9691-e6994819da85",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "=sachithk@scienter.lk",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        416,
+        672
+      ],
+      "id": "fb83016a-2c14-4c4f-a99b-f7acc4bd82d4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=  You are an email assistant. Read the following email and:\n  1. Write a short summary of the email\n  2. List all important tasks or action items mentioned\n\n  Email Content: {{ $json.snippet }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        640,
+        576
+      ],
+      "id": "83e07b85-eae6-4f78-a9a7-914b2d9bdb6a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen/qwen3.8-27b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        640,
+        864
+      ],
+      "id": "c409f298-90fd-404c-99a0-31b0cf291193",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "7wTtzmPO2MGHnnsF",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sachithk@scienter.lk",
+        "subject": "=Email Summary - {{ $json.Subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        576
+      ],
+      "id": "ebe08fc0-b52c-4da4-921f-d35528c1ea43",
+      "name": "Send a message",
+      "webhookId": "bfedbb30-3102-4df0-9332-37934568d4f5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zWxAnQbdQgbG3rCr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "5acd8b36-1307-4b61-852d-d455e7b4bdd5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "5meGinwkZZeYjH3R",
+  "tags": []
+}

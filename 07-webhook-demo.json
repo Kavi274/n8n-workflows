@@ -1,0 +1,35 @@
+{
+  "name": "Webhook Demo",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "517a275e-1a88-429d-886f-00daf2ba3201",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        16,
+        -16
+      ],
+      "id": "0960aa6b-7853-471d-912d-919721d868d9",
+      "name": "Webhook",
+      "webhookId": "517a275e-1a88-429d-886f-00daf2ba3201"
+    }
+  ],
+  "pinData": {},
+  "connections": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "f27b7220-4384-4a74-9ed9-170ad9534d7e",
+  "meta": {
+    "instanceId": "face6c2abb332c2ceb83373cc084ac899473da95da0509c33e9ac2ec49b8b2d8"
+  },
+  "nodeGroups": [],
+  "id": "kmyWYFLOiSVXlAQS",
+  "tags": []
+}
